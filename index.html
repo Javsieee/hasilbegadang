@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Firaaaa</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+}
+
+/* APP FULLSCREEN */
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.card {
+  width: 90%;
+  max-width: 380px;
+  height: 80vh;
+
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.15);
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  text-align: center;
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+
+  animation: fadeSlide 0.6s ease;
+}
+
+@keyframes fadeSlide {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* BUTTON */
+button {
+  width: 80%;
+  padding: 12px;
+  margin: 8px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* INPUT */
+input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+}
+
+/* GIFT */
+.gift {
+  font-size: 70px;
+  animation: bounce 1s infinite alternate;
+  cursor: pointer;
+}
+@keyframes bounce {
+  from { transform: translateY(0);}
+  to { transform: translateY(-15px);}
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-50px);}
+  100% { transform: translateY(100vh);}
+}
+
+/* MUTE BUTTON */
+.mute {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+  background: rgba(255,255,255,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+  <div class="card">
+    <div class="gift" onclick="start()">🎁</div>
+    <p>Klik kadonya yaa 😚😚</p>
+  </div>
+</div>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<button class="mute" onclick="toggleMusic()">🔊</button>
+
+<script>
+
+// ================== MUSIK SINEMATIK ==================
+let music = document.getElementById("music");
+music.volume = 0;
+
+function playMusicSmooth() {
+  music.play();
+
+  let vol = 0;
+  let fade = setInterval(() => {
+    if (vol < 1) {
+      vol += 0.01;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 100);
+}
+
+function toggleMusic() {
+  if (music.muted) {
+    music.muted = false;
+    document.querySelector(".mute").innerHTML = "🔊";
+  } else {
+    music.muted = true;
+    document.querySelector(".mute").innerHTML = "🔇";
+  }
+}
+
+// ================== RENDER ==================
+function render(content) {
+  const app = document.getElementById("app");
+  app.style.opacity = 0;
+
+  setTimeout(() => {
+    app.innerHTML = `<div class="card">${content}</div>`;
+    app.style.opacity = 1;
+  }, 200);
+}
+
+// ================== TYPING ==================
+function typeText(text, el, speed=35) {
+  let i = 0;
+  el.innerHTML = "";
+  function typing() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+// ================== START ==================
+function start() {
+  playMusicSmooth();
+
+  render(`
+    <h2 id="t"></h2>
+    <p>Gimana liburannya di Bali??? </p>
+    <button onclick="seru()">Seruuu </button>
+    <button onclick="gaSeru()">Engga Seru </button>
+  `);
+
+  typeText("Hai Zhafira Putri Maharani 💖", document.getElementById("t"));
+}
+
+// ================== FLOW ==================
+function seru() {
+  render(`
+    <p>Pulangnya kapan???</p>
+    <input>
+    <button onclick="lanjut()">Lanjut</button>
+  `);
+}
+
+function gaSeru() {
+  render(`
+    <p>kenapa ga seru?</p>
+    <input>
+    <button onclick="kirim()">Kirim</button>
+  `);
+}
+
+function kirim() {
+  render(`
+    <p>ga papaaaa yang penting kan ada senengnya jugaa kann 😂😂</p>
+    <button onclick="tanya()">iyaaa</button>
+  `);
+}
+
+function tanya() {
+  render(`
+    <p>Pulangnya kapan???</p>
+    <input>
+    <button onclick="lanjut()">Lanjut</button>
+  `);
+}
+
+function lanjut() {
+  render(`
+    <p>
+    hati hati di jalan yaaa,<br>
+    nanti di laut jangan pecicilan,<br>
+    kalo pecicilan nanti nyemplung trus dimakan hiuuu 🦈🦈🦈<br>
+    trus kamu ilang deh 😭
+    </p>
+    <button onclick="lanjut2()">Lanjut</button>
+  `);
+}
+
+function lanjut2() {
+  render(`
+    <p>
+    wkwkwkwk bercandaaa 😆<br>
+    hati hati di jalan yaaa <br>
+    semoga sampe karawang dengan selamat dan happy<br>
+    biar kita bisa main lagii 😊
+    </p>
+    <button onclick="ending()">Lanjut</button>
+  `);
+}
+
+function ending() {
+  render(`
+    <p>suda dulu yaa dekkk 😴</p>
+    <p>babayyyyyy 💖</p>
+  `);
+}
+
+// ================== EFFECT ==================
+function heart() {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random()*window.innerWidth+"px";
+  h.style.animationDuration = (Math.random()*3+2)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+
+document.addEventListener("click", e=>{
+  let s=document.createElement("div");
+  s.innerHTML="✨";
+  s.style.position="absolute";
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),800);
+});
+
+</script>
+
+</body>
+</html>
